@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>THE BOOKS — ระบบยืม-คืนหนังสือ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-outer: #ecebe4;
+      --bg-cream: #f5f2ea;
+      --bg-card: #ffffff;
+      --sidebar-bg: #faf9f6;
+      --text-main: #1b1b18;
+      --text-muted: #76756e;
+      --accent-dark: #20221e;
+      --accent-warm: #d6cbb7;
+      --accent-green: #15803d;
+      --accent-green-bg: #dcfce7;
+      --accent-red: #b91c1c;
+      --accent-red-bg: #fee2e2;
+      --border: #e6e3da;
+      --shadow: 0 10px 30px rgba(27, 27, 24, 0.06);
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Plus Jakarta Sans', 'Noto Sans Thai', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: var(--bg-outer);
+      color: var(--text-main);
+      padding: 20px;
+    }
+
+    .app-shell {
+      max-width: 1240px;
+      margin: 0 auto;
+      background: var(--bg-cream);
+      border-radius: 24px;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      min-height: 84vh;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--sidebar-bg);
+      border-right: 1px solid var(--border);
+      padding: 28px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      font-size: 15px;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+      padding-left: 10px;
+    }
+
+    .nav-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      letter-spacing: 0.08em;
+      padding-left: 12px;
+      margin-bottom: 10px;
+    }
+
+    .nav-btn {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 14px;
+      margin-bottom: 6px;
+      border: none;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.18s ease;
+    }
+
+    .nav-btn:hover {
+      background: #f0ede4;
+      color: var(--text-main);
+    }
+
+    .nav-btn.active {
+      background: #fff4e8;
+      color: #c2410c;
+      font-weight: 700;
+    }
+
+    .sidebar-footer {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .sidebar-badge {
+      display: inline-block;
+      margin-top: 8px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--accent-warm);
+      color: var(--text-main);
+      font-weight: 700;
+      font-size: 11px;
+    }
+
+    /* Main Content */
+    .main {
+      padding: 28px 32px;
+      background: linear-gradient(180deg, #f7f4ec 0%, #f3efe6 100%);
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+    }
+
+    .page-title {
+      margin: 0;
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-card);
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .avatar-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--accent-dark);
+      color: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+    }
+
+    .search-bar {
+      display: flex;
+      align-items: center;
+      background: var(--bg-card);
+      border-radius: 14px;
+      padding: 6px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 14px rgba(0,0,0,0.03);
+      margin-bottom: 24px;
+      gap: 8px;
+    }
+
+    .search-bar input {
+      flex: 1;
+      border: none;
+      outline: none;
+      background: transparent;
+      padding: 10px 14px;
+      font-size: 14px;
+      color: var(--text-main);
+      margin: 0;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-dark {
+      background: var(--accent-dark);
+      color: #fff;
+    }
+
+    .btn-primary {
+      background: #2563eb;
+      color: #fff;
+    }
+
+    .btn-success {
+      background: var(--accent-green);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: #ece9df;
+      color: var(--text-main);
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 14px;
+    }
+
+    .section-title {
+      margin: 0;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 16px rgba(27, 27, 24, 0.03);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .book-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .book-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(27, 27, 24, 0.06);
+    }
+
+    .book-cover {
+      height: 118px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #e7dfd0 0%, #d4c7b0 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      text-align: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: #262521;
+    }
+
+    .book-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 0 0 4px;
+    }
+
+    .book-meta {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    .card-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #f1efe9;
+    }
+
+    .badge {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .avail {
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+    }
+
+    .borrowed {
+      background: var(--accent-red-bg);
+      color: var(--accent-red);
+    }
+
+    .role-pill {
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #efeae0;
+      color: #262521;
+    }
+
+    input.field {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0 12px;
+      border: 1px solid #d6d3c9;
+      border-radius: 10px;
+      font-size: 14px;
+      background: #fcfbf8;
+    }
+
+    input.field:focus {
+      outline: 2px solid #20221e;
+      border-color: #20221e;
+      background: #fff;
+    }
+
+    .list-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid #efede6;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .list-row:last-child { border-bottom: none; }
+
+    .toast {
+      position: fixed;
+      right: 24px;
+      bottom: 24px;
+      background: var(--accent-dark);
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      display: none;
+      z-index: 999;
+    }
+
+    @media (max-width: 860px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { border-right: none; border-bottom: 1px solid var(--border); }
+      .main { padding: 20px; }
+      .page-title { font-size: 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand">THE BOOKS</div>
+        <div class="nav-label">MENU</div>
+        <button class="nav-btn active" onclick="scrollToSection('discoverSection', this)">Discover</button>
+        <button class="nav-btn" onclick="scrollToSection('catalogSection', this)">All Books</button>
+        <button class="nav-btn" id="navAuthBtn" onclick="scrollToSection('authSection', this)">Account</button>
+        <button class="nav-btn" id="navMyBtn" style="display:none;" onclick="scrollToSection('memberSection', this)">My Library</button>
+        <button class="nav-btn" id="navAdminBtn" style="display:none;" onclick="scrollToSection('adminSection', this)">Admin Panel</button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div><strong>BOOK LIBRARY</strong></div>
+        <div>เชื่อมต่อ Google Sheets</div>
+        <span class="sidebar-badge" id="syncStatus">พร้อมใช้งาน</span>
+      </div>
+    </aside>
+
+    <main class="main" id="discoverSection">
+      <div class="topbar">
+        <h1 class="page-title">Discover</h1>
+        <div id="userBar" class="user-chip">
+          <span class="avatar-dot">?</span>
+          <span>ยังไม่ได้เข้าสู่ระบบ</span>
+        </div>
+      </div>
+
+      <div class="search-bar">
+        <input id="searchBox" type="text" placeholder="ค้นหาชื่อหนังสือ ผู้แต่ง หรือ ISBN..." oninput="renderBooks()" />
+        <button class="btn btn-dark" onclick="renderBooks()">Search</button>
+        <button class="btn btn-ghost" onclick="loadAllData()">รีเฟรช</button>
+      </div>
+
+      <div id="authSection" class="card">
+        <div class="grid-2">
+          <div>
+            <h3 class="section-title" style="margin-bottom:10px;">เข้าสู่ระบบ</h3>
+            <input id="loginEmail" class="field" type="email" placeholder="อีเมล" />
+            <input id="loginPass" class="field" type="password" placeholder="รหัสผ่าน" />
+            <button id="loginBtn" class="btn btn-primary" onclick="login()">เข้าสู่ระบบ</button>
+          </div>
+          <div>
+            <h3 class="section-title" style="margin-bottom:10px;">สมัครสมาชิก</h3>
+            <input id="regName" class="field" type="text" placeholder="ชื่อ-นามสกุล" />
+            <input id="regEmail" class="field" type="email" placeholder="อีเมล" />
+            <input id="regPass" class="field" type="password" placeholder="รหัสผ่าน" />
+            <input id="regPhone" class="field" type="text" placeholder="เบอร์โทรศัพท์" />
+            <button id="regBtn" class="btn btn-success" onclick="register()">สมัครสมาชิก</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="adminSection" class="card" style="display:none;">
+        <h3 class="section-title" style="margin-bottom:10px;">เพิ่มหนังสือใหม่ (ผู้ดูแลระบบ)</h3>
+        <div class="grid-2">
+          <input id="bookTitle" class="field" type="text" placeholder="ชื่อหนังสือ" />
+          <input id="bookAuthor" class="field" type="text" placeholder="ผู้แต่ง" />
+          <input id="bookIsbn" class="field" type="text" placeholder="รหัส ISBN" />
+        </div>
+        <button id="addBookBtn" class="btn btn-success" onclick="addBook()">+ เพิ่มหนังสือ</button>
+      </div>
+
+      <div id="catalogSection">
+        <div class="section-head">
+          <h2 class="section-title">Book Recommendation & Catalog</h2>
+          <span id="bookCount" style="font-size:13px; color:var(--text-muted);"></span>
+        </div>
+        <div id="bookList" class="book-grid">กำลังโหลดรายการหนังสือ...</div>
+      </div>
+
+      <div id="memberSection" class="card" style="display:none; margin-top:24px;">
+        <h3 class="section-title" style="margin-bottom:10px;">หนังสือที่ฉันกำลังยืมอยู่</h3>
+        <div id="myBorrowedList">กำลังโหลด...</div>
+        <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);" />
+        <h3 class="section-title" style="margin-bottom:10px;">ประวัติการยืม-คืนของฉัน</h3>
+        <div id="myHistoryList">กำลังโหลด...</div>
+      </div>
+
+      <div id="historySection" class="card" style="display:none; margin-top:20px;">
+        <h3 class="section-title" style="margin-bottom:10px;">รายการหนังสือที่กำลังถูกยืม</h3>
+        <div id="borrowedList">กำลังโหลด...</div>
+        <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);" />
+        <h3 class="section-title" style="margin-bottom:10px;">ประวัติการยืม-คืนทั้งหมด</h3>
+        <div id="historyList">กำลังโหลด...</div>
+        <hr style="margin:18px 0; border:none; border-top:1px solid var(--border);" />
+        <h3 class="section-title" style="margin-bottom:10px;">ข้อมูลสมาชิกทั้งหมด</h3>
+        <div id="membersList">กำลังโหลด...</div>
+      </div>
+    </main>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const API_URL = "https://script.google.com/macros/s/AKfycbzSnb7XUB7U_A9k5haEIqriy_ea2ly_xQLMBEXUBgm6e70yfPOfj21tipXsUHJjt7NwJA/exec";
+    const SESSION_KEY = "book_system_session_v1";
+
+    let db = { users: [], books: [], records: [] };
+    let currentUser = JSON.parse(sessionStorage.getItem(SESSION_KEY) || "null");
+
+    function showToast(text) {
+      const el = document.getElementById("toast");
+      el.textContent = text;
+      el.style.display = "block";
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => { el.style.display = "none"; }, 3200);
+    }
+
+    function scrollToSection(id, btn) {
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      const target = document.getElementById(id);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    async function apiGet(action) {
+      const res = await fetch(`${API_URL}?action=${encodeURIComponent(action)}`);
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+      return data;
+    }
+
+    async function apiPost(payload) {
+      const res = await fetch(API_URL, {
+        method: "POST",
+        headers: { "Content-Type": "text/plain;charset=utf-8" },
+        body: JSON.stringify(payload)
+      });
+      const data = await res.json();
+      if (data.error) throw new Error(data.error);
+      return data;
+    }
+
+    async function loadAllData() {
+      const badge = document.getElementById("syncStatus");
+      badge.textContent = "กำลังซิงก์...";
+      try {
+        const data = await apiGet("getData");
+        db.books = Array.isArray(data.books) ? data.books : [];
+        db.records = Array.isArray(data.records) ? data.records : [];
+        db.users = Array.isArray(data.users) ? data.users : [];
+        badge.textContent = "ซิงก์สำเร็จ";
+        renderAll();
+      } catch (err) {
+        badge.textContent = "ซิงก์ล้มเหลว";
+        showToast("โหลดข้อมูลจาก Google Sheets ไม่สำเร็จ: " + err.message);
+      }
+    }
+
+    function renderUserBar() {
+      const bar = document.getElementById("userBar");
+      const isAdmin = currentUser && currentUser.role === "admin";
+      const isMember = currentUser && currentUser.role === "member";
+
+      document.getElementById("authSection").style.display = currentUser ? "none" : "block";
+      document.getElementById("navAuthBtn").style.display = currentUser ? "none" : "flex";
+      document.getElementById("adminSection").style.display = isAdmin ? "block" : "none";
+      document.getElementById("navAdminBtn").style.display = isAdmin ? "flex" : "none";
+      document.getElementById("memberSection").style.display = isMember ? "block" : "none";
+      document.getElementById("navMyBtn").style.display = isMember ? "flex" : "none";
+      document.getElementById("historySection").style.display = isAdmin ? "block" : "none";
+
+      if (!currentUser) {
+        bar.innerHTML = `
+          <span class="avatar-dot">?</span>
+          <span>ยังไม่ได้เข้าสู่ระบบ</span>
+        `;
+        return;
+      }
+
+      const initial = (currentUser.name || "U").charAt(0).toUpperCase();
+      bar.innerHTML = `
+        <span class="avatar-dot">${initial}</span>
+        <span>${currentUser.name} (${currentUser.role})</span>
+        <button class="btn btn-ghost" style="padding:6px 12px;" onclick="logout()">ออกจากระบบ</button>
+      `;
+    }
+
+    async function login() {
+      const email = document.getElementById("loginEmail").value.trim();
+      const password = document.getElementById("loginPass").value.trim();
+      const btn = document.getElementById("loginBtn");
+      btn.disabled = true;
+      try {
+        const res = await apiPost({ action: "login", email, password });
+        if (!res.success) {
+          showToast(res.message || "อีเมลหรือรหัสผ่านไม่ถูกต้อง");
+          return;
+        }
+        currentUser = res.user;
+        sessionStorage.setItem(SESSION_KEY, JSON.stringify(currentUser));
+        showToast("เข้าสู่ระบบสำเร็จ");
+        await loadAllData();
+      } catch (err) {
+        showToast("เข้าสู่ระบบไม่สำเร็จ: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    async function register() {
+      const name = document.getElementById("regName").value.trim();
+      const email = document.getElementById("regEmail").value.trim();
+      const password = document.getElementById("regPass").value.trim();
+      const phone = document.getElementById("regPhone").value.trim();
+      if (!name || !email || !password) {
+        showToast("กรอกชื่อ อีเมล และรหัสผ่านให้ครบ");
+        return;
+      }
+      const btn = document.getElementById("regBtn");
+      btn.disabled = true;
+      try {
+        const res = await apiPost({ action: "register", name, email, password, phone });
+        if (res.success === false) {
+          showToast(res.message || "สมัครสมาชิกไม่สำเร็จ");
+          return;
+        }
+        document.getElementById("regName").value = "";
+        document.getElementById("regEmail").value = "";
+        document.getElementById("regPass").value = "";
+        document.getElementById("regPhone").value = "";
+        showToast("สมัครสมาชิกเรียบร้อย สามารถเข้าสู่ระบบได้เลย");
+        await loadAllData();
+      } catch (err) {
+        showToast("สมัครสมาชิกไม่สำเร็จ: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function logout() {
+      currentUser = null;
+      sessionStorage.removeItem(SESSION_KEY);
+      showToast("ออกจากระบบแล้ว");
+      renderAll();
+    }
+
+    function isBookAvailable(status) {
+      return String(status || "").toLowerCase() === "available";
+    }
+
+    function renderBooks() {
+      const q = document.getElementById("searchBox").value.trim().toLowerCase();
+      const list = document.getElementById("bookList");
+      const filtered = db.books.filter(b =>
+        String(b.title || "").toLowerCase().includes(q) ||
+        String(b.author || "").toLowerCase().includes(q) ||
+        String(b.isbn || "").toLowerCase().includes(q)
+      );
+
+      document.getElementById("bookCount").textContent = `${filtered.length} เล่ม`;
+
+      if (filtered.length === 0) {
+        list.innerHTML = `<div class="card" style="grid-column:1/-1;">ไม่พบรายการหนังสือ</div>`;
+        return;
+      }
+
+      list.innerHTML = filtered.map(b => {
+        const avail = isBookAvailable(b.status);
+        const canBorrow = currentUser && currentUser.role === "member" && avail;
+        return `
+          <div class="book-card">
+            <div>
+              <div class="book-cover">${b.title}</div>
+              <div style="margin-top:12px;">
+                <h3 class="book-title">${b.title}</h3>
+                <div class="book-meta">ผู้แต่ง: ${b.author || "-"}<br/>ISBN: ${b.isbn || "-"}</div>
+              </div>
+            </div>
+            <div class="card-bottom">
+              <span class="badge ${avail ? "avail" : "borrowed"}">
+                ${avail ? "ว่าง (ยืมได้)" : "ถูกยืมแล้ว"}
+              </span>
+              ${canBorrow ? `<button class="btn btn-dark" style="padding:6px 12px;" onclick="borrowBook('${b.book_id}')">ยืม</button>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    async function borrowBook(bookId) {
+      if (!currentUser) return;
+      try {
+        await apiPost({ action: "borrow", user_id: currentUser.user_id, book_id: bookId });
+        showToast("บันทึกการยืมหนังสือลง Google Sheets แล้ว");
+        await loadAllData();
+      } catch (err) {
+        showToast("ยืมหนังสือไม่สำเร็จ: " + err.message);
+      }
+    }
+
+    async function returnBook(recordId, bookId) {
+      try {
+        await apiPost({ action: "return", record_id: recordId, book_id: bookId });
+        showToast("คืนหนังสือเรียบร้อย");
+        await loadAllData();
+      } catch (err) {
+        showToast("คืนหนังสือไม่สำเร็จ: " + err.message);
+      }
+    }
+
+    async function addBook() {
+      const title = document.getElementById("bookTitle").value.trim();
+      const author = document.getElementById("bookAuthor").value.trim();
+      const isbn = document.getElementById("bookIsbn").value.trim();
+      if (!title || !author) {
+        showToast("กรอกชื่อหนังสือและผู้แต่งก่อน");
+        return;
+      }
+      const btn = document.getElementById("addBookBtn");
+      btn.disabled = true;
+      try {
+        await apiPost({ action: "addBook", title, author, isbn });
+        document.getElementById("bookTitle").value = "";
+        document.getElementById("bookAuthor").value = "";
+        document.getElementById("bookIsbn").value = "";
+        showToast("เพิ่มหนังสือลง Google Sheets แล้ว");
+        await loadAllData();
+      } catch (err) {
+        showToast("เพิ่มหนังสือไม่สำเร็จ: " + err.message);
+      } finally {
+        btn.disabled = false;
+      }
+    }
+
+    function renderMyBorrowed() {
+      if (!currentUser || currentUser.role !== "member") return;
+      const box = document.getElementById("myBorrowedList");
+      const histBox = document.getElementById("myHistoryList");
+      const allMine = db.records.filter(r => String(r.user_id) === String(currentUser.user_id));
+      const activeMine = allMine.filter(r => String(r.status).toLowerCase() === "borrowing");
+
+      if (activeMine.length === 0) {
+        box.innerHTML = "<p style='color:var(--text-muted); margin:0;'>คุณยังไม่ได้ยืมหนังสือ</p>";
+      } else {
+        box.innerHTML = activeMine.map(r => {
+          const book = db.books.find(b => String(b.book_id) === String(r.book_id));
+          return `
+            <div class="list-row">
+              <div>
+                <strong>${book ? book.title : "หนังสือ #" + r.book_id}</strong><br/>
+                <small style="color:var(--text-muted);">วันที่ยืม: ${String(r.borrow_date).slice(0, 10)}</small>
+              </div>
+              <button class="btn btn-success" onclick="returnBook('${r.record_id}', '${r.book_id}')">คืนหนังสือ</button>
+            </div>
+          `;
+        }).join("");
+      }
+
+      if (allMine.length === 0) {
+        histBox.innerHTML = "<p style='color:var(--text-muted); margin:0;'>ยังไม่มีประวัติการยืม-คืน</p>";
+      } else {
+        histBox.innerHTML = [...allMine].reverse().map(r => {
+          const book = db.books.find(b => String(b.book_id) === String(r.book_id));
+          const isBorrowing = String(r.status).toLowerCase() === "borrowing";
+          return `
+            <div class="list-row">
+              <div>
+                <strong>${book ? book.title : "หนังสือ #" + r.book_id}</strong><br/>
+                <small style="color:var(--text-muted);">ยืม: ${String(r.borrow_date).slice(0, 10)} | คืน: ${r.return_date ? String(r.return_date).slice(0, 10) : "-"}</small>
+              </div>
+              <span class="badge ${isBorrowing ? "borrowed" : "avail"}">
+                ${isBorrowing ? "กำลังยืม" : "คืนแล้ว"}
+              </span>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    function renderBorrowedList() {
+      const active = db.records.filter(r => String(r.status).toLowerCase() === "borrowing");
+      const box = document.getElementById("borrowedList");
+      if (active.length === 0) {
+        box.innerHTML = "<p style='color:var(--text-muted); margin:0;'>ไม่มีหนังสือที่กำลังถูกยืม</p>";
+        return;
+      }
+      box.innerHTML = active.map(r => {
+        const book = db.books.find(b => String(b.book_id) === String(r.book_id));
+        const user = db.users.find(u => String(u.user_id) === String(r.user_id));
+        return `
+          <div class="list-row">
+            <div>
+              <strong>${book ? book.title : "หนังสือ #" + r.book_id}</strong>
+              — ผู้ยืม: ${user ? user.name : "ผู้ใช้ #" + r.user_id}<br/>
+              <small style="color:var(--text-muted);">วันที่ยืม: ${String(r.borrow_date).slice(0, 10)}</small>
+            </div>
+            <button class="btn btn-success" onclick="returnBook('${r.record_id}', '${r.book_id}')">รับคืน</button>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderHistory() {
+      const box = document.getElementById("historyList");
+      if (db.records.length === 0) {
+        box.innerHTML = "<p style='color:var(--text-muted); margin:0;'>ยังไม่มีประวัติ</p>";
+        return;
+      }
+      box.innerHTML = [...db.records].reverse().map(r => {
+        const book = db.books.find(b => String(b.book_id) === String(r.book_id));
+        const user = db.users.find(u => String(u.user_id) === String(r.user_id));
+        const isBorrowing = String(r.status).toLowerCase() === "borrowing";
+        return `
+          <div class="list-row">
+            <div>
+              <strong>${book ? book.title : "หนังสือ #" + r.book_id}</strong>
+              (${user ? user.name : "ผู้ใช้ #" + r.user_id})<br/>
+              <small style="color:var(--text-muted);">ยืม: ${String(r.borrow_date).slice(0, 10)} | คืน: ${r.return_date ? String(r.return_date).slice(0, 10) : "-"}</small>
+            </div>
+            <span class="badge ${isBorrowing ? "borrowed" : "avail"}">
+              ${isBorrowing ? "กำลังยืม" : "คืนแล้ว"}
+            </span>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderMembers() {
+      const box = document.getElementById("membersList");
+      if (!db.users || db.users.length === 0) {
+        box.innerHTML = "<p style='color:var(--text-muted); margin:0;'>ไม่มีข้อมูลสมาชิก</p>";
+        return;
+      }
+      box.innerHTML = db.users.map(u => `
+        <div class="list-row">
+          <div>
+            <strong>${u.name || "-"}</strong> <span class="role-pill">${u.role || "member"}</span><br/>
+            <small style="color:var(--text-muted);">รหัส: ${u.user_id} | อีเมล: ${u.email || "-"}</small>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderAll() {
+      renderUserBar();
+      renderBooks();
+      renderMyBorrowed();
+      if (currentUser && currentUser.role === "admin") {
+        renderBorrowedList();
+        renderHistory();
+        renderMembers();
+      }
+    }
+
+    renderUserBar();
+    loadAllData();
+  </script>
+</body>
+</html>
