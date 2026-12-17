@@ -17,7 +17,7 @@
       --ink-dark: #1c1b18;
       --ink-muted: #6e6a60;
       --accent-warm: #e9dcc9;
-      --accent-gold: #c79a4b;
+      --accent-sand: #dfd5c5;
       --primary: #2563eb;
       --primary-hover: #1d4ed8;
       --success-bg: #dcfce7;
@@ -38,7 +38,7 @@
     body {
       margin: 0;
       font-family: 'Noto Sans Thai', sans-serif;
-      background: linear-gradient(145deg, #efeae0 0%, #e4decb 100%);
+      background: linear-gradient(145deg, #efeae0 0%, #e3dcc9 100%);
       color: var(--ink-dark);
       min-height: 100vh;
       padding: 20px;
@@ -121,10 +121,7 @@
       transition: all 0.18s ease;
     }
 
-    .nav-btn:hover {
-      background: #ebe6da;
-    }
-
+    .nav-btn:hover { background: #ebe6da; }
     .nav-btn.active {
       background: var(--accent-warm);
       color: var(--ink-dark);
@@ -159,16 +156,16 @@
       font-weight: 600;
       padding: 5px 10px;
       border-radius: 999px;
-      background: var(--accent-warm);
-      color: var(--ink-dark);
+      background: var(--success-bg);
+      color: var(--success-ink);
     }
 
-    /* Main Content */
+    /* Main */
     .main {
       padding: 28px 32px;
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 20px;
     }
 
     .topbar {
@@ -195,7 +192,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.03);
     }
 
     .search-bar {
@@ -206,7 +202,6 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.02);
     }
 
     .search-bar input {
@@ -236,10 +231,7 @@
       cursor: not-allowed;
     }
 
-    .btn-dark {
-      background: var(--ink-dark);
-      color: #fff;
-    }
+    .btn-dark { background: var(--ink-dark); color: #fff; }
     .btn-dark:hover { background: #33312c; }
 
     .btn-light {
@@ -249,16 +241,10 @@
     }
     .btn-light:hover { background: #ece7db; }
 
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-    }
+    .btn-primary { background: var(--primary); color: #fff; }
     .btn-primary:hover { background: var(--primary-hover); }
 
-    .btn-green {
-      background: #15803d;
-      color: #fff;
-    }
+    .btn-green { background: #15803d; color: #fff; }
     .btn-green:hover { background: #166534; }
 
     .card {
@@ -267,6 +253,25 @@
       border-radius: var(--radius-md);
       padding: 20px;
       box-shadow: 0 4px 16px rgba(28, 27, 24, 0.03);
+    }
+
+    .welcome-tip {
+      background: linear-gradient(120deg, #f8f2e6 0%, #efe6d5 100%);
+      border: 1px solid #dfd3bd;
+      border-radius: var(--radius-md);
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .welcome-tip p {
+      margin: 2px 0 0;
+      font-size: 0.88rem;
+      color: var(--ink-muted);
     }
 
     .auth-grid {
@@ -293,7 +298,7 @@
     }
 
     .form-group input:focus {
-      outline: 2px solid rgba(37, 99, 235, 0.25);
+      outline: 2px solid rgba(37, 99, 235, 0.22);
       border-color: var(--primary);
     }
 
@@ -312,9 +317,25 @@
       font-weight: 700;
     }
 
+    .mini-stats {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+    }
+
+    .mini-pill {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--ink-muted);
+      font-weight: 600;
+    }
+
     .books-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
       gap: 18px;
     }
 
@@ -335,30 +356,73 @@
       box-shadow: 0 8px 20px rgba(28, 27, 24, 0.06);
     }
 
+    /* หน้าปกหนังสือสไตล์มินิมอลเหมือนตัวอย่าง */
     .book-cover {
-      height: 128px;
+      height: 142px;
       border-radius: var(--radius-sm);
-      background: linear-gradient(135deg, #e7e1d4 0%, #d8cfc0 100%);
+      position: relative;
+      overflow: hidden;
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 12px;
+      padding: 14px 16px 14px 22px;
+      border: 1px solid rgba(28, 27, 24, 0.06);
+    }
+
+    .book-cover::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 0;
+      bottom: 0;
+      width: 10px;
+      background: rgba(28, 27, 24, 0.14);
+    }
+
+    .book-cover.tone-0 { background: linear-gradient(145deg, #e9e3d5 0%, #dcd2be 100%); }
+    .book-cover.tone-1 { background: linear-gradient(145deg, #e4e7df 0%, #ced6c5 100%); }
+    .book-cover.tone-2 { background: linear-gradient(145deg, #ebe0d6 0%, #d8c3b0 100%); }
+
+    .book-cover img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .cover-label {
+      position: relative;
+      z-index: 1;
       font-weight: 700;
       font-size: 0.98rem;
+      line-height: 1.4;
       color: var(--ink-dark);
+    }
+
+    .cover-tag {
+      position: relative;
+      z-index: 1;
+      margin-top: 6px;
+      font-size: 0.72rem;
+      color: var(--ink-muted);
+      background: rgba(255,255,255,0.65);
+      padding: 2px 8px;
+      border-radius: 999px;
     }
 
     .book-title {
       font-weight: 700;
-      font-size: 1.02rem;
-      margin: 2px 0;
+      font-size: 1.04rem;
+      margin: 4px 0 2px;
     }
 
     .book-meta {
       font-size: 0.84rem;
       color: var(--ink-muted);
-      line-height: 1.5;
+      line-height: 1.55;
     }
 
     .badge {
@@ -369,20 +433,9 @@
       font-weight: 700;
     }
 
-    .badge-avail {
-      background: var(--success-bg);
-      color: var(--success-ink);
-    }
-
-    .badge-borrowed {
-      background: var(--warn-bg);
-      color: var(--warn-ink);
-    }
-
-    .badge-returned {
-      background: #e0f2fe;
-      color: #075985;
-    }
+    .badge-avail { background: var(--success-bg); color: var(--success-ink); }
+    .badge-borrowed { background: var(--warn-bg); color: var(--warn-ink); }
+    .badge-returned { background: #e0f2fe; color: #075985; }
 
     table {
       width: 100%;
@@ -399,7 +452,6 @@
     th {
       background: var(--bg-soft);
       font-weight: 700;
-      color: var(--ink-dark);
     }
 
     .alert {
@@ -476,6 +528,18 @@
 
       <!-- TAB 1: DISCOVER -->
       <section id="tab-discover">
+        <!-- กล่องแนะนำสั้นๆ หลังสมัครสมาชิกเสร็จ -->
+        <div id="registerTipBox" class="welcome-tip hidden">
+          <div>
+            <strong id="registerTipTitle">สมัครสมาชิกสำเร็จแล้ว!</strong>
+            <p id="registerTipText">เข้าสู่ระบบด้วยอีเมลและรหัสผ่านที่สมัครไว้ แล้วเลือกหนังสือที่สถานะ “ว่าง (ยืมได้)” เพื่อเริ่มยืมได้เลย</p>
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button type="button" class="btn btn-primary" style="padding:7px 12px; font-size:0.82rem;" onclick="focusLoginEmail()">เข้าสู่ระบบเลย</button>
+            <button type="button" class="btn btn-light" style="padding:7px 12px; font-size:0.82rem;" onclick="hideRegisterTip()">ปิด</button>
+          </div>
+        </div>
+
         <div id="authCard" class="card" style="margin-bottom: 22px;">
           <div class="auth-grid">
             <form class="form-group" onsubmit="handleLogin(event)">
@@ -498,7 +562,10 @@
 
         <div class="section-head">
           <h2 class="section-title">Book Recommendation & Catalog</h2>
-          <span id="discoverCount" style="color: var(--ink-muted); font-size: 0.9rem;">0 เล่ม</span>
+          <div class="mini-stats">
+            <span id="availCountPill" class="mini-pill">ว่าง 0 เล่ม</span>
+            <span id="discoverCount" class="mini-pill">0 เล่ม</span>
+          </div>
         </div>
         <div id="discoverBooksGrid" class="books-grid"></div>
       </section>
@@ -517,7 +584,7 @@
 
         <div class="section-head">
           <h2 class="section-title">รายการหนังสือทั้งหมด</h2>
-          <span id="allBooksTabCount" style="color: var(--ink-muted); font-size: 0.9rem;">0 เล่ม</span>
+          <span id="allBooksTabCount" class="mini-pill">0 เล่ม</span>
         </div>
         <div id="allBooksGrid" class="books-grid"></div>
       </section>
@@ -624,6 +691,28 @@
       el.style.color = ok ? "#166534" : "#991b1b";
     }
 
+    function showRegisterTip(name, email) {
+      const firstAvail = state.books.find(b => String(b.status || "").toLowerCase() === "available");
+      const recText = firstAvail
+        ? `สมัครสมาชิกให้ ${name} แล้ว! ล็อกอินด้วย ${email} แล้วลองยืมเล่มแนะนำ “${firstAvail.title}” ได้เลย`
+        : `สมัครสมาชิกให้ ${name} แล้ว! เข้าสู่ระบบด้วย ${email} เพื่อดูรายการหนังสือและประวัติการยืมได้เลย`;
+
+      document.getElementById("registerTipTitle").textContent = `ยินดีต้อนรับคุณ ${name}`;
+      document.getElementById("registerTipText").textContent = recText;
+      document.getElementById("registerTipBox").classList.remove("hidden");
+      document.getElementById("loginEmail").value = email;
+    }
+
+    function hideRegisterTip() {
+      document.getElementById("registerTipBox").classList.add("hidden");
+    }
+
+    function focusLoginEmail() {
+      const input = document.getElementById("loginEmail");
+      input.focus();
+      input.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+
     function switchTab(tabName) {
       state.tab = tabName;
       document.querySelectorAll(".nav-btn").forEach(btn => {
@@ -697,6 +786,7 @@
         text.textContent = `${state.user.name || state.user.email} (${role})`;
         logoutBtn.classList.remove("hidden");
         authCard.classList.add("hidden");
+        hideRegisterTip();
         adminAddBookCard.classList.toggle("hidden", role !== "admin");
       } else {
         badge.textContent = "GUEST";
@@ -707,26 +797,33 @@
       }
     }
 
-    function bookCardHtml(book) {
+    function bookCardHtml(book, idx) {
       const isAvail = String(book.status || "").toLowerCase() === "available";
+      const toneClass = `tone-${Math.abs(parseInt(book.book_id, 10) || idx) % 3}`;
+      const imgUrl = (book.cover || book.image || "").trim();
+
       const statusBadge = isAvail
         ? `<span class="badge badge-avail">ว่าง (ยืมได้)</span>`
         : `<span class="badge badge-borrowed">ถูกยืมแล้ว</span>`;
 
       let actionBtn = "";
       if (state.user && String(state.user.role).toLowerCase() === "member") {
-        if (isAvail) {
-          actionBtn = `<button type="button" class="btn btn-primary" style="width:100%;" onclick="borrowBook('${book.book_id}')">ยืมหนังสือ</button>`;
-        } else {
-          actionBtn = `<button type="button" class="btn btn-light" style="width:100%;" disabled>ไม่ว่าง</button>`;
-        }
+        actionBtn = isAvail
+          ? `<button type="button" class="btn btn-primary" style="width:100%;" onclick="borrowBook('${book.book_id}')">ยืมหนังสือ</button>`
+          : `<button type="button" class="btn btn-light" style="width:100%;" disabled>ไม่ว่าง</button>`;
       }
+
+      const coverInner = imgUrl
+        ? `<img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(book.title || "")}" onerror="this.remove()" />
+           <span class="cover-tag">#${escapeHtml(book.book_id || idx + 1)}</span>`
+        : `<span class="cover-label">${escapeHtml(book.title || "-")}</span>
+           <span class="cover-tag">Book #${escapeHtml(book.book_id || idx + 1)}</span>`;
 
       return `
         <div class="book-card">
           <div>
-            <div class="book-cover">${escapeHtml(book.title || "-")}</div>
-            <div class="book-title" style="margin-top:10px;">${escapeHtml(book.title || "-")}</div>
+            <div class="book-cover ${toneClass}">${coverInner}</div>
+            <div class="book-title">${escapeHtml(book.title || "-")}</div>
             <div class="book-meta">
               ผู้แต่ง: ${escapeHtml(book.author || "-")}<br/>
               ISBN: ${escapeHtml(book.isbn || "-")}
@@ -749,12 +846,14 @@
           || String(b.isbn || "").toLowerCase().includes(q);
       });
 
+      const availCount = filtered.filter(b => String(b.status || "").toLowerCase() === "available").length;
       document.getElementById("allBooksCount").textContent = state.books.length;
+      document.getElementById("availCountPill").textContent = `ว่าง ${availCount} เล่ม`;
       document.getElementById("discoverCount").textContent = `${filtered.length} เล่ม`;
       document.getElementById("allBooksTabCount").textContent = `${filtered.length} เล่ม`;
 
       const html = filtered.length
-        ? filtered.map(bookCardHtml).join("")
+        ? filtered.map((b, i) => bookCardHtml(b, i)).join("")
         : `<div class="card">ไม่พบหนังสือที่ค้นหา</div>`;
 
       document.getElementById("discoverBooksGrid").innerHTML = html;
@@ -888,8 +987,9 @@
       try {
         const res = await apiPost({ action: "register", name, email, password, phone, role: "member" });
         if (res.success) {
-          showAlert("สมัครสมาชิกสำเร็จ สามารถเข้าสู่ระบบได้ทันที");
+          showAlert("สมัครสมาชิกสำเร็จแล้ว");
           e.target.reset();
+          showRegisterTip(name, email);
         } else {
           showAlert(res.message || "ไม่สามารถสมัครสมาชิกได้", true);
         }
